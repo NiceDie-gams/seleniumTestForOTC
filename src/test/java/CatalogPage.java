@@ -3,6 +3,7 @@ import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import org.openqa.selenium.By;
 
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$x;
 
 public class CatalogPage {
@@ -13,12 +14,15 @@ public class CatalogPage {
     private final SelenideElement search = $x("//input[@placeholder='Название товара']");
     private final SelenideElement findButton = $x("//span[text()='Найти']");
 
+    public CatalogPage(){
+        search.shouldBe(visible);
+    }
 
-    public void selectNeededCity(){
+    public void selectNeededCity(String city){
         selector.click();
         String firstChosenCityText = chosenCity.find(By.xpath(".//p")).innerText();
         SelenideElement firstCity = $x("//div[@data-checked='true']//p[contains(text(), '"+firstChosenCityText+"')]");
-        if(firstChosenCityText.contains(OtcEndpoints.SEARCH_CITY.getInner())){
+        if(firstChosenCityText.contains(city)){
             acceptButton.click();
             return;
         }
@@ -30,6 +34,10 @@ public class CatalogPage {
     public void enterSearchBar(String searchString){
         search.setValue(searchString);
         findButton.click();
-        Selenide.sleep(5000);
+    }
+
+    public CatalogPrinterPage clickSearch() {
+        findButton.click();
+        return new CatalogPrinterPage();
     }
 }

@@ -17,8 +17,8 @@ abstract public class BaseTest {
         setUp();
     }
 
-//    @AfterEach
-//    public void tearDown(){
-//        Selenide.closeWebDriver();
-//    }
+    @AfterEach
+    public void tearDown(){
+        Selenide.closeWebDriver();
+    }
 }

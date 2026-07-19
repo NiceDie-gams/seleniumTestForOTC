@@ -1,6 +1,7 @@
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$x;
 
 public class MainPage {
@@ -8,11 +9,11 @@ public class MainPage {
 
     public MainPage(String url){
         Selenide.open(url);
+        productCatalog.shouldBe(visible);
     }
 
-    public void navigateToProducts(){
+    public CatalogPage navigateToProducts(){
         productCatalog.click();
-
-
+        return new CatalogPage();
     }
 }
