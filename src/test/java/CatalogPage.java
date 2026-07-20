@@ -33,7 +33,6 @@ public class CatalogPage {
 
     public void enterSearchBar(String searchString){
         search.setValue(searchString);
-        findButton.click();
     }
 
     public CatalogPrinterPage clickSearch() {
