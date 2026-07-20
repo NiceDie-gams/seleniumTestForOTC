@@ -1,9 +1,7 @@
 package api;
 
 public enum OtcEndpoints {
-    BASE_URL("https://otc.ru/"),
-    SEARCH_CITY("Краснодар"),
-    SEARCH_PRODUCT("Принтер");
+    BASE_URL("https://otc.ru/");
 
     private final String inner;
 

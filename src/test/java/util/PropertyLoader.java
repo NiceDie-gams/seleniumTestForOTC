@@ -22,4 +22,12 @@ public class PropertyLoader {
             throw new RuntimeException("Ошибка загрузки test.properties", e);
         }
     }
+
+    public static String getCity(){
+        return properties.getProperty("city");
+    }
+
+    public static String getProductName(){
+        return properties.getProperty("product.name");
+    }
 }

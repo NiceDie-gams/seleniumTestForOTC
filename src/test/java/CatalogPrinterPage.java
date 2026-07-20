@@ -4,6 +4,7 @@ import com.codeborne.selenide.SelenideElement;
 import org.openqa.selenium.By;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
@@ -23,8 +24,12 @@ public class CatalogPrinterPage {
 
     public Map<String, String> scanPageForPrintersInfo(){
         Map<String, String> printers = new HashMap<>();
+
+        List<String> printerPricesText = printersPrices.texts();
+        List<String> printerNamesText = printersNames.texts();
+
         for(int i = 0; i < printersPrices.size(); i++){
-            printers.put(printersNames.get(i).innerText(), printersPrices.get(i).innerText());
+            printers.put(printerNamesText.get(i), printerPricesText.get(i));
         }
         return printers;
     }

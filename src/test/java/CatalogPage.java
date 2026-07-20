@@ -2,13 +2,14 @@ import api.OtcEndpoints;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import org.openqa.selenium.By;
+import util.PropertyLoader;
 
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$x;
 
 public class CatalogPage {
     private final SelenideElement selector = $x("//div[contains(@class, 'SeoRegionSelector-module')]");
-    private final SelenideElement citySelector = $x("//p[contains(text(), 'Краснодар')]");
+    private final SelenideElement citySelector = $x("//p[contains(text(), "+ PropertyLoader.getCity() +")]");
     private final SelenideElement acceptButton = $x("//span[text()='Применить']");
     private final SelenideElement chosenCity = $x("//div[@data-checked='true']");
     private final SelenideElement search = $x("//input[@placeholder='Название товара']");

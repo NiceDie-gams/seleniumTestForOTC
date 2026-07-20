@@ -1,7 +1,7 @@
 import api.OtcEndpoints;
-import com.codeborne.selenide.SelenideWait;
 import org.junit.jupiter.api.Test;
 import util.FileWriterUtil;
+import util.PropertyLoader;
 
 import java.io.File;
 import java.io.IOException;
@@ -18,9 +18,9 @@ public class OtcTest extends BaseTest {
         MainPage mainPage = new MainPage(OtcEndpoints.BASE_URL.getInner());
         CatalogPage catalogPage = mainPage.navigateToProducts();
 
-        catalogPage.selectNeededCity(OtcEndpoints.SEARCH_CITY.getInner()) ;
+        catalogPage.selectNeededCity(PropertyLoader.getCity()) ;
 
-        catalogPage.enterSearchBar(OtcEndpoints.SEARCH_PRODUCT.getInner());
+        catalogPage.enterSearchBar(PropertyLoader.getProductName());
 
         CatalogPrinterPage resultsPage = catalogPage.clickSearch();
         assertNotNull(resultsPage, "Страница результатов не загружена");
